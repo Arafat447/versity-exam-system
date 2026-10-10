@@ -27,24 +27,23 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const role: UserRole | null = (user?.role?.name as UserRole) || null;
 
   useEffect(() => {
-    const initAuth = async () => {
+    // ui-demo branch: restore user from localStorage without API call
+    const initAuth = () => {
       if (token) {
-        try {
-          const res = await authService.getMe();
-          setUser(res.user);
-          localStorage.setItem('suems_user', JSON.stringify(res.user));
-        } catch {
-          setUser(null);
+        const saved = localStorage.getItem('suems_user');
+        if (saved) {
+          setUser(JSON.parse(saved));
+        } else {
           setToken(null);
           localStorage.removeItem('suems_token');
-          localStorage.removeItem('suems_user');
         }
       }
       setIsLoading(false);
     };
 
     initAuth();
-  }, [token]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = async (credentials: { email: string; password: string }) => {
     setIsLoading(true);

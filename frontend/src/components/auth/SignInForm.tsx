@@ -41,7 +41,7 @@ export default function SignInForm() {
         navigate('/student/dashboard');
       }
     } catch (err: any) {
-      const msg = err.response?.data?.message || err.response?.data?.errors?.email?.[0] || 'Invalid email or password.';
+      const msg = err?.message || 'Invalid email or password. Try the demo buttons above.';
       setError(msg);
     } finally {
       setLoading(false);
@@ -62,7 +62,7 @@ export default function SignInForm() {
         else navigate('/student/dashboard');
       })
       .catch((err: any) => {
-        const msg = err.response?.data?.message || 'Quick login failed.';
+        const msg = err?.message || 'Quick login failed.';
         setError(msg);
       })
       .finally(() => setLoading(false));
@@ -90,13 +90,13 @@ export default function SignInForm() {
       {/* Demo Credentials Quick Switcher */}
       <div className="mb-6 p-4 rounded-xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700">
         <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-2">
-          🚀 Quick Demo Sign In:
+          🚀 Demo Mode — click to sign in instantly:
         </span>
         <div className="grid grid-cols-3 gap-2">
           <button
             type="button"
             disabled={loading}
-            onClick={() => handleQuickLogin('admin@versity.edu', 'password123')}
+            onClick={() => handleQuickLogin('admin@demo.com', 'demo')}
             className="py-1.5 px-2 bg-white dark:bg-gray-700 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-500/20 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-600 transition"
           >
             👨‍💼 Admin
@@ -104,7 +104,7 @@ export default function SignInForm() {
           <button
             type="button"
             disabled={loading}
-            onClick={() => handleQuickLogin('teacher@versity.edu', 'password123')}
+            onClick={() => handleQuickLogin('teacher@demo.com', 'demo')}
             className="py-1.5 px-2 bg-white dark:bg-gray-700 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-500/20 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-600 transition"
           >
             👨‍🏫 Teacher
@@ -112,12 +112,15 @@ export default function SignInForm() {
           <button
             type="button"
             disabled={loading}
-            onClick={() => handleQuickLogin('student@versity.edu', 'password123')}
+            onClick={() => handleQuickLogin('student@demo.com', 'demo')}
             className="py-1.5 px-2 bg-white dark:bg-gray-700 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-500/20 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-600 transition"
           >
             🎓 Student
           </button>
         </div>
+        <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-2 text-center">
+          All demo accounts use password: <strong>demo</strong>
+        </p>
       </div>
 
       {error && (

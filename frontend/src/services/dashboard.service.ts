@@ -1,19 +1,22 @@
-import api from './api';
+/**
+ * DASHBOARD SERVICE — Mock version for ui-demo branch
+ */
 import type { DashboardStats } from '../types/exam.types';
+import { MOCK_ADMIN_STATS, MOCK_TEACHER_STATS, MOCK_STUDENT_STATS, delay } from './mock-data';
 
 export const dashboardService = {
   async getAdminStats(): Promise<DashboardStats['admin']> {
-    const response = await api.get('/admin/dashboard-stats');
-    return response.data;
+    await delay();
+    return MOCK_ADMIN_STATS;
   },
 
   async getTeacherStats(): Promise<DashboardStats['teacher']> {
-    const response = await api.get('/teacher/dashboard-stats');
-    return response.data;
+    await delay();
+    return MOCK_TEACHER_STATS;
   },
 
   async getStudentStats(): Promise<DashboardStats['student']> {
-    const response = await api.get('/student/dashboard-stats');
-    return response.data;
+    await delay();
+    return MOCK_STUDENT_STATS;
   },
 };

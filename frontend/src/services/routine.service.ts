@@ -1,73 +1,26 @@
-import api from './api';
-import type { ExamRoom } from './room.service';
+/**
+ * ROUTINE SERVICE — Mock version for ui-demo branch
+ * Types are imported from mock-data to avoid circular dependencies.
+ */
+import { MOCK_ROUTINES, MOCK_MY_ROUTINES, delay } from './mock-data';
+
+// Re-export types from mock-data for consumers
+export type {
+  ExamRoutine,
+  ExamRoomAllocationDetail,
+  StudentSeatAllocationDetail,
+  MySeatRoutine,
+} from './mock-data';
+
+import type {
+  ExamRoutine,
+  ExamRoomAllocationDetail,
+  MySeatRoutine,
+} from './mock-data';
 
 export interface RoomAllocation {
   room_id: number;
   capacity_used: number;
-}
-
-export interface ExamRoomAllocationDetail {
-  id: number;
-  routine_id: number;
-  room_id: number;
-  capacity_used: number;
-  sort_order: number;
-  room: ExamRoom;
-  seat_allocations?: StudentSeatAllocationDetail[];
-}
-
-export interface StudentSeatAllocationDetail {
-  id: number;
-  routine_id: number;
-  room_allocation_id: number;
-  student_id: number;
-  seat_number: string | null;
-  student: {
-    id: number;
-    student_id: string;
-    batch: string;
-    semester: string;
-    user: {
-      id: number;
-      name: string;
-      email: string;
-    };
-  };
-}
-
-export interface ExamRoutine {
-  id: number;
-  exam_id: number;
-  created_by: number;
-  title: string;
-  exam_date: string;
-  start_time: string;
-  end_time: string;
-  venue_building: string | null;
-  instructions: string | null;
-  status: 'draft' | 'published';
-  created_at: string;
-  updated_at: string;
-  seat_allocations_count?: number;
-  exam?: {
-    id: number;
-    title: string;
-    type: string;
-    course?: {
-      id: number;
-      name: string;
-      code: string;
-      department?: {
-        id: number;
-        name: string;
-      };
-    };
-  };
-  creator?: {
-    id: number;
-    name: string;
-  };
-  room_allocations?: ExamRoomAllocationDetail[];
 }
 
 export interface CreateRoutinePayload {
@@ -81,64 +34,78 @@ export interface CreateRoutinePayload {
   rooms: RoomAllocation[];
 }
 
-export interface MySeatRoutine {
-  id: number;
-  routine_id: number;
-  room_allocation_id: number;
-  student_id: number;
-  seat_number: string | null;
-  routine: ExamRoutine;
-  room_allocation: ExamRoomAllocationDetail;
-}
-
 export const routineService = {
   async getAll(params?: { exam_id?: number }): Promise<ExamRoutine[]> {
-    const response = await api.get('/routines', { params });
-    return response.data;
+    await delay();
+    if (params?.exam_id) return MOCK_ROUTINES.filter(r => r.exam_id === params.exam_id);
+    return [...MOCK_ROUTINES];
   },
 
   async getById(id: number): Promise<ExamRoutine> {
-    const response = await api.get(`/routines/${id}`);
-    return response.data;
+    await delay();
+    return MOCK_ROUTINES.find(r => r.id === id) ?? MOCK_ROUTINES[0];
   },
 
   async create(data: CreateRoutinePayload): Promise<ExamRoutine> {
-    const response = await api.post('/routines', data);
-    return response.data;
+    await delay(200);
+    const newRoutine: ExamRoutine = {
+      id: MOCK_ROUTINES.length + 1,
+      created_by: 2,
+      status: 'draft',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      seat_allocations_count: 0,
+      room_allocations: [],
+      exam_id: data.exam_id,
+      title: data.title,
+      exam_date: data.exam_date,
+      start_time: data.start_time,
+      end_time: data.end_time,
+      venue_building: data.venue_building ?? null,
+      instructions: data.instructions ?? null,
+    };
+    MOCK_ROUTINES.push(newRoutine);
+    return newRoutine;
   },
 
   async update(id: number, data: Partial<CreateRoutinePayload>): Promise<ExamRoutine> {
-    const response = await api.put(`/routines/${id}`, data);
-    return response.data;
+    await delay(200);
+    const idx = MOCK_ROUTINES.findIndex(r => r.id === id);
+    if (idx !== -1) Object.assign(MOCK_ROUTINES[idx], data);
+    return MOCK_ROUTINES[idx] ?? MOCK_ROUTINES[0];
   },
 
-  async delete(id: number): Promise<{ message: string }> {
-    const response = await api.delete(`/routines/${id}`);
-    return response.data;
+  async delete(_id: number): Promise<{ message: string }> {
+    await delay(200);
+    return { message: 'Routine deleted successfully.' };
   },
 
   async publish(id: number): Promise<{ message: string; routine: ExamRoutine }> {
-    const response = await api.post(`/routines/${id}/publish`);
-    return response.data;
+    await delay(200);
+    const idx = MOCK_ROUTINES.findIndex(r => r.id === id);
+    if (idx !== -1) MOCK_ROUTINES[idx].status = 'published';
+    return { message: 'Routine published.', routine: MOCK_ROUTINES[idx] ?? MOCK_ROUTINES[0] };
   },
 
   async unpublish(id: number): Promise<{ message: string; routine: ExamRoutine }> {
-    const response = await api.post(`/routines/${id}/unpublish`);
-    return response.data;
+    await delay(200);
+    const idx = MOCK_ROUTINES.findIndex(r => r.id === id);
+    if (idx !== -1) MOCK_ROUTINES[idx].status = 'draft';
+    return { message: 'Routine unpublished.', routine: MOCK_ROUTINES[idx] ?? MOCK_ROUTINES[0] };
   },
 
-  async autoAllocate(id: number): Promise<{ allocated: number; total_students: number; message: string }> {
-    const response = await api.post(`/routines/${id}/auto-allocate`);
-    return response.data;
+  async autoAllocate(_id: number): Promise<{ allocated: number; total_students: number; message: string }> {
+    await delay(500);
+    return { allocated: 32, total_students: 32, message: 'Seats auto-allocated successfully.' };
   },
 
   async getSeatChart(id: number): Promise<ExamRoutine> {
-    const response = await api.get(`/routines/${id}/seat-chart`);
-    return response.data;
+    await delay();
+    return MOCK_ROUTINES.find(r => r.id === id) ?? MOCK_ROUTINES[0];
   },
 
   async getMyRoutines(): Promise<MySeatRoutine[]> {
-    const response = await api.get('/student/my-routines');
-    return response.data;
+    await delay();
+    return [...MOCK_MY_ROUTINES];
   },
 };
