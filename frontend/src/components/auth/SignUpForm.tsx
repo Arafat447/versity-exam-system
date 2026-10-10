@@ -9,7 +9,7 @@ export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   return (
-    <div className="no-scrollbar flex w-full flex-1 flex-col overflow-y-auto lg:w-1/2">
+    <div className="no-scrollbar flex w-full flex-1 flex-col overflow-y-auto">
       <div className="mx-auto mb-5 w-full max-w-md sm:pt-10">
         <Link
           to="/"
