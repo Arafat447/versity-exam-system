@@ -14,7 +14,6 @@ export type {
 
 import type {
   ExamRoutine,
-  ExamRoomAllocationDetail,
   MySeatRoutine,
 } from './mock-data';
 
