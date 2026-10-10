@@ -1,6 +1,5 @@
 import GridShape from "@/components/common/GridShape";
 import ThemeTogglerTwo from "@/components/common/ThemeTogglerTwo";
-import { useTranslation } from "react-i18next";
 import React from "react";
 import { Link } from "react-router";
 
@@ -9,8 +8,6 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { t } = useTranslation();
-
   return (
     <div className="relative min-h-screen w-full bg-white dark:bg-gray-900">
       <div className="flex min-h-screen w-full flex-col lg:flex-row">
