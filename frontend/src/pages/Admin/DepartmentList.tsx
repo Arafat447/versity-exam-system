@@ -205,9 +205,8 @@ export default function DepartmentList() {
 
       {/* Modal */}
       {isModalOpen && (
-        <Modal isOpen={isModalOpen} onClose={() => { if (!saving) setIsModalOpen(false); }} ariaLabel={t("upgrade.editRecord")} className="max-w-2xl" showCloseButton={!saving}>
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl max-w-lg w-full p-6 border border-gray-100 dark:border-gray-700">
-            <h3 className="text-lg font-bold text-gray-800 dark:text-white/90 mb-4">
+        <Modal isOpen={isModalOpen} onClose={() => { if (!saving) setIsModalOpen(false); }} ariaLabel={t("upgrade.editRecord")} className="max-w-2xl p-6 sm:p-8" showCloseButton={!saving}>
+            <h3 className="text-lg font-bold text-gray-800 dark:text-white/90 mb-4 pe-12">
               {editingDept ? 'Edit Department' : 'Add New Department'}
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -256,7 +255,6 @@ export default function DepartmentList() {
                 </Button>
               </div>
             </form>
-          </div>
         </Modal>
       )}
     </>

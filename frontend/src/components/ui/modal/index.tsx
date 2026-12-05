@@ -16,7 +16,7 @@ export const Modal: React.FC<ModalProps> = ({
   ariaLabel,
   onClose,
   children,
-  className,
+  className = "",
   showCloseButton = true, // Default to true for backwards compatibility
   isFullscreen = false,
 }) => {
@@ -71,8 +71,8 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   const contentClasses = isFullscreen
-    ? "w-full h-full"
-    : "relative max-h-[90dvh] overflow-y-auto w-full rounded-3xl bg-white  dark:bg-gray-900";
+    ? "w-full h-full focus:outline-none"
+    : "relative max-h-[90dvh] overflow-y-auto w-full rounded-3xl bg-white dark:bg-gray-900 focus:outline-none";
 
   return (
     <div className="modal fixed inset-0 z-99999 flex items-center justify-center overflow-y-auto p-4">
