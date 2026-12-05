@@ -110,7 +110,6 @@ export default function DepartmentList() {
         description="Manage university academic departments and faculties"
       />
       <PageBreadCrumb pageTitle="Academic Departments" />
-      {!loading && <div className="mb-5"><Pagination {...pagination} /></div>}
       {feedback}
 
       <div className="space-y-6">
@@ -138,22 +137,23 @@ export default function DepartmentList() {
               <span className="text-sm text-gray-400">Loading departments...</span>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
-                <thead className="bg-gray-50 dark:bg-gray-700/50 text-xs uppercase font-semibold text-gray-400">
-                  <tr>
-                    <th className="py-3.5 px-6">Code</th>
-                    <th className="py-3.5 px-6">Department Name</th>
-                    <th className="py-3.5 px-6 text-center">Students</th>
-                    <th className="py-3.5 px-6 text-center">Faculty</th>
-                    <th className="py-3.5 px-6 text-center">Courses</th>
-                    <th className="py-3.5 px-6 text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-                  {filteredDepts.length > 0 ? (
-                    pagination.items.map((dept) => (
-                      <tr key={dept.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
+                  <thead className="bg-gray-50/80 dark:bg-gray-900/40 border-b border-gray-100 dark:border-gray-700/80 text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400">
+                    <tr>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Code</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Department Name</th>
+                      <th className="py-3.5 px-6 text-center whitespace-nowrap">Students</th>
+                      <th className="py-3.5 px-6 text-center whitespace-nowrap">Faculty</th>
+                      <th className="py-3.5 px-6 text-center whitespace-nowrap">Courses</th>
+                      <th className="py-3.5 px-6 text-end whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 dark:divide-gray-700/70">
+                    {filteredDepts.length > 0 ? (
+                      pagination.items.map((dept) => (
+                        <tr key={dept.id} className="hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="py-4 px-6 font-bold text-brand-600 dark:text-brand-400">
                           {dept.code}
                         </td>
@@ -172,20 +172,22 @@ export default function DepartmentList() {
                         <td className="py-4 px-6 text-center font-semibold">
                           {dept.courses_count || 0}
                         </td>
-                        <td className="py-4 px-6 text-end space-x-2">
-                          <button
-                            onClick={() => handleOpenEdit(dept)}
-                            className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            disabled={deleting}
-                            onClick={() => handleDelete(dept.id)}
-                            className="text-xs font-semibold text-error-500 hover:text-error-600 px-2 py-1 bg-error-50 dark:bg-error-500/10 rounded-md"
-                          >
-                            Delete
-                          </button>
+                        <td className="py-4 px-6 text-end">
+                          <div className="inline-flex items-center justify-end gap-2">
+                            <button
+                              onClick={() => handleOpenEdit(dept)}
+                              className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2.5 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md transition-colors"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              disabled={deleting}
+                              onClick={() => handleDelete(dept.id)}
+                              className="text-xs font-semibold text-error-500 hover:text-error-600 px-2.5 py-1 bg-error-50 dark:bg-error-500/10 rounded-md transition-colors"
+                            >
+                              Delete
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))
@@ -199,6 +201,8 @@ export default function DepartmentList() {
                 </tbody>
               </table>
             </div>
+            {pagination.total > 0 && <Pagination {...pagination} />}
+            </>
           )}
         </div>
       </div>

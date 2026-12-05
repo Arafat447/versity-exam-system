@@ -154,7 +154,6 @@ export default function StudentList() {
         description="Manage enrolled students, academic batches, and department assignments"
       />
       <PageBreadCrumb pageTitle="Student Records" />
-      {!loading && <div className="mb-5"><Pagination {...pagination} /></div>}
       {feedback}
 
       <div className="space-y-6">
@@ -191,21 +190,22 @@ export default function StudentList() {
               <span className="text-sm text-gray-400">Loading student records...</span>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
-                <thead className="bg-gray-50 dark:bg-gray-700/50 text-xs uppercase font-semibold text-gray-400">
-                  <tr>
-                    <th className="py-3.5 px-6">Student ID</th>
-                    <th className="py-3.5 px-6">Full Name</th>
-                    <th className="py-3.5 px-6">Department</th>
-                    <th className="py-3.5 px-6">Batch & Semester</th>
-                    <th className="py-3.5 px-6 text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-                  {students.length > 0 ? (
-                    pagination.items.map((s) => (
-                      <tr key={s.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
+                  <thead className="bg-gray-50/80 dark:bg-gray-900/40 border-b border-gray-100 dark:border-gray-700/80 text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400">
+                    <tr>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Student ID</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Full Name</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Department</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Batch & Semester</th>
+                      <th className="py-3.5 px-6 text-end whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 dark:divide-gray-700/70">
+                    {students.length > 0 ? (
+                      pagination.items.map((s) => (
+                        <tr key={s.id} className="hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="py-4 px-6 font-bold text-gray-800 dark:text-gray-100">
                           {s.student_id}
                         </td>
@@ -223,20 +223,22 @@ export default function StudentList() {
                             Batch {s.batch} • {s.semester} Sem
                           </span>
                         </td>
-                        <td className="py-4 px-6 text-end space-x-2">
-                          <button
-                            onClick={() => handleOpenEdit(s)}
-                            className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            disabled={deleting}
-                            onClick={() => handleDelete(s.id)}
-                            className="text-xs font-semibold text-error-500 hover:text-error-600 px-2 py-1 bg-error-50 dark:bg-error-500/10 rounded-md"
-                          >
-                            Delete
-                          </button>
+                        <td className="py-4 px-6 text-end">
+                          <div className="inline-flex items-center justify-end gap-2">
+                            <button
+                              onClick={() => handleOpenEdit(s)}
+                              className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2.5 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md transition-colors"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              disabled={deleting}
+                              onClick={() => handleDelete(s.id)}
+                              className="text-xs font-semibold text-error-500 hover:text-error-600 px-2.5 py-1 bg-error-50 dark:bg-error-500/10 rounded-md transition-colors"
+                            >
+                              Delete
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))
@@ -250,6 +252,8 @@ export default function StudentList() {
                 </tbody>
               </table>
             </div>
+            {pagination.total > 0 && <Pagination {...pagination} />}
+            </>
           )}
         </div>
       </div>
