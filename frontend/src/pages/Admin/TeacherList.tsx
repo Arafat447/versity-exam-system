@@ -139,7 +139,7 @@ export default function TeacherList() {
     (t.user?.email || '').toLowerCase().includes(search.trim().toLowerCase()) ||
     t.employee_id.toLowerCase().includes(search.trim().toLowerCase())
   );
-    const pagination = usePagination(teachers, search + selectedDeptId);
+  const pagination = usePagination(filteredTeachers, search + selectedDeptId);
   if (loadError) return <LoadError />;
 
   return (
@@ -149,7 +149,6 @@ export default function TeacherList() {
         description="Manage university teachers, faculty members, and course assignments"
       />
       <PageBreadCrumb pageTitle="Faculty & Teachers" />
-      {!loading && <div className="mb-5"><Pagination {...pagination} /></div>}
       {feedback}
 
       <div className="space-y-6">
@@ -186,21 +185,22 @@ export default function TeacherList() {
               <span className="text-sm text-gray-400">Loading faculty members...</span>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
-                <thead className="bg-gray-50 dark:bg-gray-700/50 text-xs uppercase font-semibold text-gray-400">
-                  <tr>
-                    <th className="py-3.5 px-6">ID & Department</th>
-                    <th className="py-3.5 px-6">Teacher Name</th>
-                    <th className="py-3.5 px-6">Designation</th>
-                    <th className="py-3.5 px-6">Assigned Courses</th>
-                    <th className="py-3.5 px-6 text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-                  {filteredTeachers.length > 0 ? (
-                    pagination.items.map((t) => (
-                      <tr key={t.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
+                  <thead className="bg-gray-50/80 dark:bg-gray-900/40 border-b border-gray-100 dark:border-gray-700/80 text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400">
+                    <tr>
+                      <th className="py-3.5 px-6 whitespace-nowrap">ID & Department</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Teacher Name</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Designation</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Assigned Courses</th>
+                      <th className="py-3.5 px-6 text-end whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 dark:divide-gray-700/70">
+                    {filteredTeachers.length > 0 ? (
+                      pagination.items.map((t) => (
+                        <tr key={t.id} className="hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="py-4 px-6">
                           <span className="font-bold text-gray-800 dark:text-gray-100 block">
                             {t.employee_id}
@@ -229,20 +229,22 @@ export default function TeacherList() {
                             <span className="text-xs text-gray-500 dark:text-gray-400">No courses assigned</span>
                           )}
                         </td>
-                        <td className="py-4 px-6 text-end space-x-2">
-                          <button
-                            onClick={() => handleOpenEdit(t)}
-                            className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            disabled={deleting}
-                            onClick={() => handleDelete(t.id)}
-                            className="text-xs font-semibold text-error-500 hover:text-error-600 px-2 py-1 bg-error-50 dark:bg-error-500/10 rounded-md"
-                          >
-                            Delete
-                          </button>
+                        <td className="py-4 px-6 text-end">
+                          <div className="inline-flex items-center justify-end gap-2">
+                            <button
+                              onClick={() => handleOpenEdit(t)}
+                              className="text-xs font-semibold text-brand-500 hover:text-brand-600 px-2.5 py-1 bg-brand-50 dark:bg-brand-500/10 rounded-md transition-colors"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              disabled={deleting}
+                              onClick={() => handleDelete(t.id)}
+                              className="text-xs font-semibold text-error-500 hover:text-error-600 px-2.5 py-1 bg-error-50 dark:bg-error-500/10 rounded-md transition-colors"
+                            >
+                              Delete
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))
@@ -256,6 +258,8 @@ export default function TeacherList() {
                 </tbody>
               </table>
             </div>
+            {pagination.total > 0 && <Pagination {...pagination} />}
+            </>
           )}
         </div>
       </div>
