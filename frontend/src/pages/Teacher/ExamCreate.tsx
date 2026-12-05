@@ -184,7 +184,7 @@ export default function ExamCreate() {
   return (
     <>
       <PageMeta
-        title="Create Examination | SUEMS Teacher"
+        title="Create Examination | University Exam System"
         description="Multi-step examination creation wizard for faculty members"
       />
       <PageBreadCrumb pageTitle="Schedule New Examination" />

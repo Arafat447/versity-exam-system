@@ -94,7 +94,7 @@ export default function ExamResultsPage() {
   return (
     <>
       <PageMeta
-        title={`Results & Publication: ${exam?.title || 'Exam'} | SUEMS`}
+        title={`Results & Publication: ${exam?.title || 'Exam'} | University Exam System`}
         description="Review student rankings, grade analytics, and manage result publication."
       />
       <PageBreadCrumb pageTitle="Exam Results & Publication" />

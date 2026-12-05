@@ -140,7 +140,7 @@ export default function EvaluationPage() {
   return (
     <>
       <PageMeta
-        title={`Submissions & Evaluation: ${exam?.title || 'Exam'} | SUEMS`}
+        title={`Submissions & Evaluation: ${exam?.title || 'Exam'} | University Exam System`}
         description="Grade written examination questions, view automatic MCQ scoring, and publish final class results"
       />
       <PageBreadCrumb pageTitle="Evaluation & Results Management" />

@@ -106,7 +106,7 @@ export default function DepartmentList() {
   return (
     <>
       <PageMeta
-        title="Departments Management | SUEMS Admin"
+        title="Departments Management | University Exam System"
         description="Manage university academic departments and faculties"
       />
       <PageBreadCrumb pageTitle="Academic Departments" />

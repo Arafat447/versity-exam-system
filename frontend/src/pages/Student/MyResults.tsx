@@ -32,7 +32,7 @@ export default function MyResults() {
   return (
     <>
       <PageMeta
-        title="My Examination Results | Student SUEMS"
+        title="My Examination Results | University Exam System"
         description="View published academic examination scores, letter grades, and GPA transcripts"
       />
       <PageBreadCrumb pageTitle="My Academic Results" />

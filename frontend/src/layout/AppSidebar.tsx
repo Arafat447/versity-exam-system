@@ -158,13 +158,13 @@ const AppSidebar: React.FC = () => {
             !isExpanded && !isHovered ? 'xl:justify-center' : 'justify-start',
           )}
         >
-          <div className="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-brand-500/20">
-            SU
+          <div className="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center font-bold text-base shadow-md shadow-brand-500/20">
+            UES
           </div>
           {(isExpanded || isHovered || isMobileOpen) && (
             <div>
               <span className="font-bold text-base text-gray-800 dark:text-white block leading-tight">
-                SUEMS
+                University
               </span>
               <span className="text-[10px] uppercase font-bold text-brand-500 tracking-wider">
                 Exam System

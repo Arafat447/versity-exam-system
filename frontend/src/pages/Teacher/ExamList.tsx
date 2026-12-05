@@ -80,7 +80,7 @@ export default function ExamList() {
   return (
     <>
       <PageMeta
-        title="Examinations | Teacher SUEMS"
+        title="Examinations | University Exam System"
         description="View, schedule, and manage university examinations and questions"
       />
       <PageBreadCrumb pageTitle="My Examinations" />

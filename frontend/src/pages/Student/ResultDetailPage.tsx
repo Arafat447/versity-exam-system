@@ -48,7 +48,7 @@ export default function ResultDetailPage() {
   return (
     <>
       <PageMeta
-        title={`Result: ${result.exam?.title || 'Exam'} | SUEMS`}
+        title={`Result: ${result.exam?.title || 'Exam'} | University Exam System`}
         description="Detailed examination result breakdown and question score analysis"
       />
       <PageBreadCrumb pageTitle="Detailed Result Breakdown" />

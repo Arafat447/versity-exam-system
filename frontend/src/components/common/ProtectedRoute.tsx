@@ -17,7 +17,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowedRoles 
       <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Loading SUEMS...</span>
+          <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Loading University Exam System...</span>
         </div>
       </div>
     );

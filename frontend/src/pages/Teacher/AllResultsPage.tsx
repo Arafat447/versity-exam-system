@@ -25,7 +25,7 @@ export default function AllResultsPage() {
   return (
     <>
       <PageMeta
-        title="Examination Results & Publication Center | SUEMS"
+        title="Examination Results & Publication Center | University Exam System"
         description="Centralized academic result publication and performance analytics center"
       />
       <PageBreadCrumb pageTitle="Results & Publication Center" />

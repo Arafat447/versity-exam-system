@@ -138,7 +138,7 @@ export default function ExamAttemptPage() {
     return (
       <div className="max-w-2xl mx-auto py-12 px-4">
         <PageMeta
-          title="Exam Submitted | SUEMS"
+          title="Exam Submitted | University Exam System"
           description="Examination submitted successfully"
         />
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 sm:p-12 text-center border border-gray-200/80 dark:border-gray-700/80 shadow-md">
@@ -216,7 +216,7 @@ export default function ExamAttemptPage() {
     <>
       {feedback}
       <PageMeta
-        title={`Exam: ${attempt?.exam?.title || 'Exam'} | SUEMS`}
+        title={`Exam: ${attempt?.exam?.title || 'Exam'} | University Exam System`}
         description="Active online university examination session"
       />
 
