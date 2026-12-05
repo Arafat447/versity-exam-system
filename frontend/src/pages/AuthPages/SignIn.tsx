@@ -6,8 +6,8 @@ export default function SignIn() {
   return (
     <>
       <PageMeta
-        title="Sign In | SUEMS"
-        description="Smart University Exam System"
+        title="Sign In | University Exam System"
+        description="University Exam System"
       />
       <AuthLayout>
         <SignInForm />

@@ -18,7 +18,7 @@ export default function AppHeader() {
             {isMobileOpen ? <CloseIcon className="size-5" /> : <ListIcon className="size-5" />}
           </button>
           <Link to="/" className="min-w-0">
-            <span className="block text-base font-bold tracking-tight text-gray-900 dark:text-white">SUEMS</span>
+            <span className="block text-base font-bold tracking-tight text-gray-900 dark:text-white">University Exam System</span>
             <span className="hidden text-xs text-gray-500 sm:block dark:text-gray-400">{t('ux.portal')}</span>
           </Link>
         </div>

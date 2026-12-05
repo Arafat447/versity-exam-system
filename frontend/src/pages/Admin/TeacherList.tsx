@@ -145,7 +145,7 @@ export default function TeacherList() {
   return (
     <>
       <PageMeta
-        title="Faculty Management | SUEMS Admin"
+        title="Faculty Management | University Exam System"
         description="Manage university teachers, faculty members, and course assignments"
       />
       <PageBreadCrumb pageTitle="Faculty & Teachers" />

@@ -12,7 +12,7 @@ export default function ExamReadiness({ exam, busy, error, onBegin }: { exam: Ex
  const resuming = attempt?.status === 'in_progress';
  const available = resuming || ((exam.status === 'published' || exam.status === 'ongoing') && new Date(exam.scheduled_at).getTime() <= now);
  return <div className="mx-auto max-w-2xl space-y-6">
- <PageMeta title={exam.title + ' | SUEMS'} description={t('upgrade.ready')} />
+ <PageMeta title={exam.title + ' | University Exam System'} description={t('upgrade.ready')} />
  <Link to="/student/exams" className="text-sm font-medium text-brand-600 dark:text-brand-400">{t('upgrade.back')}</Link>
  <div className="space-y-6 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900">
  <div><p className="mb-2 text-sm font-semibold text-brand-600 dark:text-brand-400">{t('upgrade.ready')}</p><h1 className="text-2xl font-semibold text-gray-900 dark:text-white">{exam.title}</h1><p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{exam.course?.name}</p></div>

@@ -30,7 +30,7 @@ export default function AvailableExams() {
   const query = search.trim().toLocaleLowerCase();
   const filteredExams = exams.filter(e => [e.title, e.course?.code, e.course?.name].some(value => value?.toLocaleLowerCase().includes(query)));
   return <>
-    <PageMeta title="Available Examinations | Student SUEMS" description="Browse university examinations" />
+    <PageMeta title="Available Examinations | University Exam System" description="Browse university examinations" />
     <PageBreadCrumb pageTitle={t('ux.browse')} />
     <section className="space-y-6" aria-busy={loading}>
       <div className="rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-6 dark:border-brand-900 dark:bg-brand-950">

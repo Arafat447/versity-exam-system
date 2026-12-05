@@ -71,7 +71,7 @@ export default function AdminDashboard() {
   return (
     <>
       <PageMeta
-        title="Admin Overview | Smart University Exam System"
+        title="Admin Overview | University Exam System"
         description="Admin dashboard overview and university examination metrics"
       />
       <PageBreadCrumb pageTitle="Admin Dashboard" />
@@ -209,7 +209,7 @@ export default function AdminDashboard() {
 
               <div className="pt-4 border-t border-gray-100 dark:border-gray-700 mt-4">
                 <div className="p-3 bg-brand-50 dark:bg-brand-500/10 rounded-xl text-xs text-brand-700 dark:text-brand-300">
-                  ⚡ <strong>SUEMS System active</strong>. Database fully synchronized with automatic evaluation engine.
+                  ⚡ <strong>University Exam System active</strong>. Database fully synchronized with automatic evaluation engine.
                 </div>
               </div>
             </div>

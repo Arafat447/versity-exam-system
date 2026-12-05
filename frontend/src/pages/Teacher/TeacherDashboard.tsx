@@ -25,7 +25,7 @@ export default function TeacherDashboard() {
   return (
     <>
       <PageMeta
-        title="Teacher Dashboard | Smart University Exam System"
+        title="Teacher Dashboard | University Exam System"
         description="Faculty portal for examination management, automated grading, and question banks"
       />
       <PageBreadCrumb pageTitle="Faculty Dashboard" />

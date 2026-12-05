@@ -6,8 +6,8 @@ export default function SignUp() {
   return (
     <>
       <PageMeta
-        title="Create Account | SUEMS"
-        description="Smart University Exam System"
+        title="Create Account | University Exam System"
+        description="University Exam System"
       />
       <AuthLayout>
         <SignUpForm />

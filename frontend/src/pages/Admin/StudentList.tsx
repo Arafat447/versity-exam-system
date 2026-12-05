@@ -150,7 +150,7 @@ export default function StudentList() {
   return (
     <>
       <PageMeta
-        title="Student Management | SUEMS Admin"
+        title="Student Management | University Exam System"
         description="Manage enrolled students, academic batches, and department assignments"
       />
       <PageBreadCrumb pageTitle="Student Records" />

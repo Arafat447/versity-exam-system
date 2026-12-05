@@ -149,7 +149,7 @@ export default function CourseList() {
   return (
     <>
       <PageMeta
-        title="Course Management | SUEMS Admin"
+        title="Course Management | University Exam System"
         description="Manage academic curriculum, credit hours, and instructor assignments"
       />
       <PageBreadCrumb pageTitle="Course Management" />

@@ -143,7 +143,7 @@ export default function QuestionBank() {
   return (
     <>
       <PageMeta
-        title={`Question Bank: ${exam?.title || 'Exam'} | SUEMS`}
+        title={`Question Bank: ${exam?.title || 'Exam'} | University Exam System`}
         description="Manage examination questions, MCQ options, and answer keys"
       />
       <PageBreadCrumb pageTitle="Question Bank" />

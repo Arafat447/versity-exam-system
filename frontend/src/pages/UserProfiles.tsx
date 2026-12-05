@@ -85,7 +85,7 @@ export default function UserProfiles() {
   return (
     <>
       <PageMeta
-        title="User Profile & Account Security | SUEMS"
+        title="User Profile & Account Security | University Exam System"
         description="Manage your university account profile, academic credentials, and password security."
       />
       <PageBreadcrumb pageTitle="Account Profile" />

@@ -27,7 +27,7 @@ export default function StudentDashboard() {
   return (
     <>
       <PageMeta
-        title="Student Portal Dashboard | Smart University Exam System"
+        title="Student Portal Dashboard | University Exam System"
         description="Student dashboard for taking exams, tracking performance, and viewing academic results"
       />
       <PageBreadCrumb pageTitle="Student Dashboard" />
