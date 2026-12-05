@@ -84,7 +84,6 @@ export default function ExamList() {
         description="View, schedule, and manage university examinations and questions"
       />
       <PageBreadCrumb pageTitle="My Examinations" />
-      {!loading && <div className="mb-5"><Pagination {...pagination} /></div>}
       {feedback}
 
       <div className="space-y-6">
@@ -110,22 +109,23 @@ export default function ExamList() {
               <span className="text-sm text-gray-400">Loading examinations...</span>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
-                <thead className="bg-gray-50 dark:bg-gray-700/50 text-xs uppercase font-semibold text-gray-400">
-                  <tr>
-                    <th className="py-3.5 px-6">Exam Title & Course</th>
-                    <th className="py-3.5 px-6">Type & Schedule</th>
-                    <th className="py-3.5 px-6 text-center">Marks & Time</th>
-                    <th className="py-3.5 px-6 text-center">Questions</th>
-                    <th className="py-3.5 px-6">Status</th>
-                    <th className="py-3.5 px-6 text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-                  {filteredExams.length > 0 ? (
-                    pagination.items.map((exam) => (
-                      <tr key={exam.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full text-start text-sm text-gray-600 dark:text-gray-300">
+                  <thead className="bg-gray-50/80 dark:bg-gray-900/40 border-b border-gray-100 dark:border-gray-700/80 text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400">
+                    <tr>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Exam Title & Course</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Type & Schedule</th>
+                      <th className="py-3.5 px-6 text-center whitespace-nowrap">Marks & Time</th>
+                      <th className="py-3.5 px-6 text-center whitespace-nowrap">Questions</th>
+                      <th className="py-3.5 px-6 whitespace-nowrap">Status</th>
+                      <th className="py-3.5 px-6 text-end whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 dark:divide-gray-700/70">
+                    {filteredExams.length > 0 ? (
+                      pagination.items.map((exam) => (
+                        <tr key={exam.id} className="hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="py-4 px-6">
                           <span className="font-bold text-gray-800 dark:text-gray-100 block text-base">
                             {exam.title}
@@ -221,6 +221,8 @@ export default function ExamList() {
                 </tbody>
               </table>
             </div>
+            {pagination.total > 0 && <Pagination {...pagination} />}
+            </>
           )}
         </div>
       </div>
