@@ -9,6 +9,9 @@ export default defineConfig({
       "@": "/src",
     },
   },
+  server: {
+    allowedHosts: [".trycloudflare.com"],
+  },
   plugins: [
     react(),
     svgr({
